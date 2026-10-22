@@ -1,0 +1,21 @@
+# Producer wheel: OLD toolchain, pyo3 0.25, object_store 0.13.
+[package]
+name = "osi_demo_store"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+
+[lib]
+name = "osi_demo_store"
+crate-type = ["cdylib"]
+
+[dependencies]
+object_store_abi_adapter = { path = "../../../crates/object_store_abi_adapter", features = ["object_store_0_13"] }
+object_store = { version = "=0.13.2", default-features = false, features = ["fs"] }
+pyo3 = { version = "0.25", features = ["abi3-py310", "extension-module"] }
+async-trait = "0.1"
+bytes = "1"
+futures = "0.3"
+tokio = { version = "1", features = ["time"] }
+
+[workspace]

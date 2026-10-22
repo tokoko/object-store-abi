@@ -1,0 +1,24 @@
+# Consumer wheel: NEW toolchain, pyo3 0.29, object_store 0.14 (+ 0.13 via parquet).
+[package]
+name = "osi_reader"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "osi_reader"
+crate-type = ["cdylib"]
+
+[dependencies]
+object_store_abi_adapter = { path = "../../../crates/object_store_abi_adapter", features = ["object_store_0_13", "object_store_0_14"] }
+object_store = { version = "=0.14.1", default-features = false, features = ["fs"] }
+# parquet 59.2 is built against object_store 0.13 -> two object_store versions in one wheel.
+parquet = { version = "=59.2.0", default-features = false, features = ["arrow", "async", "object_store", "snap"] }
+object_store_0_13 = { package = "object_store", version = "=0.13.2", default-features = false, features = ["fs"] }
+arrow = { version = "=59.2.0", default-features = false, features = ["ffi"] }
+pyo3 = { version = "0.29", features = ["abi3-py310", "bytes"] }
+pyo3-async-runtimes = { version = "0.29", features = ["tokio-runtime"] }
+bytes = "1"
+futures = "0.3"
+tokio = { version = "1", features = ["rt-multi-thread", "sync"] }
+
+[workspace]

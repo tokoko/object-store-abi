@@ -1,0 +1,9 @@
+[package]
+name = "object_store_abi"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "C ABI for exchanging object stores between independently compiled binaries"
+license = "Apache-2.0"
+
+[dependencies]

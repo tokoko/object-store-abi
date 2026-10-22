@@ -1,0 +1,16 @@
+# Interop test suite: a host built with a NEW toolchain and object_store 0.14
+# that loads examples/rust-plugin and checks the full ObjectStore surface.
+[package]
+name = "osi_interop_tests"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+object_store_abi_adapter = { path = "../../crates/object_store_abi_adapter", features = ["object_store_0_14"] }
+object_store = { version = "=0.14.1", default-features = false, features = ["tokio", "fs"] }
+bytes = "1"
+futures = "0.3"
+libloading = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+
+[workspace]

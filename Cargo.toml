@@ -1,0 +1,5 @@
+# The library crates outsiders depend on. Examples and tests are separate
+# workspaces on purpose: each pins its own toolchain / object_store version.
+[workspace]
+members = ["crates/object_store_abi", "crates/object_store_abi_adapter"]
+resolver = "3"

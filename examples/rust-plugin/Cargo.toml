@@ -1,0 +1,18 @@
+# Example: a native store plugin (cdylib), deliberately built with an OLD
+# toolchain and object_store 0.13. Also the fixture for tests/interop.
+[package]
+name = "example_rust_plugin"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+object_store_abi_adapter = { path = "../../crates/object_store_abi_adapter", features = ["object_store_0_13"] }
+object_store = { version = "=0.13.2", default-features = false, features = ["fs"] }
+async-trait = "0.1"
+futures = "0.3"
+
+[workspace]
