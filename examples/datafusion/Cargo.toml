@@ -1,0 +1,16 @@
+# DataFusion on a storage driver loaded at run time.
+[package]
+name = "osi_datafusion_example"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+datafusion = { version = "56", default-features = false, features = ["parquet", "sql"] }
+object_store_abi_adapter = { path = "../../crates/object_store_abi_adapter", features = ["object_store_0_14", "load"] }
+# `aws` is only for the comparison with DataFusion's usual, compiled-in S3 client.
+object_store = { version = "0.14", default-features = false, features = ["aws"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+url = "2"
+
+[workspace]
