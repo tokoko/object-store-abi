@@ -1,0 +1,17 @@
+# Native driver for S3, GCS, Azure, HTTP and local files, wrapping `object_store`.
+[package]
+name = "osi_driver_object_store"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+object_store_abi_adapter = { path = "../../crates/object_store_abi_adapter", features = ["object_store_0_14"] }
+object_store = { version = "0.14", features = ["aws", "gcp", "azure", "http", "fs"] }
+futures = "0.3"
+url = "2"
+
+[workspace]
