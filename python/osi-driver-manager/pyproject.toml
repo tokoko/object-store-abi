@@ -1,0 +1,17 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "osi_driver_manager"
+version = "0.1.0"
+description = "Load object store drivers that implement the OSI C ABI"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+fsspec = ["fsspec"]
+
+[tool.maturin]
+features = []
+python-source = "python"
+module-name = "osi_driver_manager._lib"

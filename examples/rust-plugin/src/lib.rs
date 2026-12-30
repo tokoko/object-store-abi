@@ -117,7 +117,8 @@ impl StoreFactory for DemoFactory {
                 (bucket, caps)
             } else if let Some(dir) = url.strip_prefix("demofs://") {
                 std::fs::create_dir_all(dir).map_err(|e| generic(e.to_string()))?;
-                let fs = LocalFileSystem::new_with_prefix(dir)?;
+                // Without cleanup, deleted keys leave empty directories that show up in listings.
+                let fs = LocalFileSystem::new_with_prefix(dir)?.with_automatic_cleanup(true);
                 let caps = OsiCapabilities::PUT_CREATE
                     | OsiCapabilities::COPY_CREATE
                     | OsiCapabilities::ATOMIC_RENAME
