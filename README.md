@@ -18,10 +18,15 @@ follows up [lance#8522](https://github.com/lance-format/lance/pull/8522)).
 | [`spec/object_store_abi.h`](spec/object_store_abi.h) | **The specification**: the normative C header. Copy it; don't link anything. | implementers in any language |
 | [`crates/object_store_abi`](crates/object_store_abi) | Rust mirror of the header. `#![no_std]`, no dependencies, only `#[repr(C)]` types. | Rust code that speaks the ABI directly |
 | [`crates/object_store_abi_adapter`](crates/object_store_abi_adapter) | `object_store::ObjectStore` ⇄ ABI bridge, one feature per object_store release (`object_store_0_13`, `object_store_0_14`). | **what most Rust projects depend on** |
+| [`crates/iceberg-storage-osi`](crates/iceberg-storage-osi) | iceberg-rust storage on any driver. Its own workspace, since iceberg needs a newer Rust. | iceberg-rust users |
 | [`examples/rust-plugin`](examples/rust-plugin) | A native store plugin (cdylib) with a custom store and a `demo://` factory. Built with rustc 1.85 and object_store 0.13. | template for plugin authors; fixture for `tests/interop` |
 | [`examples/c-consumer`](examples/c-consumer) | Uses that plugin from plain C with nothing but the header. | proof of language neutrality |
 | [`examples/c-producer`](examples/c-producer) | A partial, read-only store written in C: plain synchronous callbacks, `NOT_IMPLEMENTED` for the rest. Used by `tests/interop` as `dyn ObjectStore`. | template for non-Rust store implementers |
 | [`examples/python`](examples/python) | Two PyO3 wheels exchanging stores via `__osi_object_store__` capsules: asyncio, parquet → pyarrow, factories. | template for Python packages (obstore, Lance, Polars, …) |
+| [`python/osi-driver-manager`](python/osi-driver-manager) | Python driver manager: loads any native driver (`osi_get_store_factory_v1`) and shares its stores as capsules. | Python users; drivers need no Python bindings |
+| [`drivers/object-store`](drivers/object-store) | Native driver for S3, GCS, Azure, HTTP and local files, wrapping `object_store`. | users of any OSI host |
+| [`examples/rustfs`](examples/rustfs) | That driver against a RustFS server: asyncio, pandas, DuckDB, capsules. | runnable demo (needs Docker) |
+| [`examples/datafusion`](examples/datafusion) | DataFusion on the same driver file, compared with its compiled-in S3 client. | Rust engines; runnable demo (needs Docker) |
 | [`tests/interop`](tests/interop) | Cross-toolchain test suite: a rustc 1.97 / object_store 0.14 host exercising the full `ObjectStore` surface against the plugin. | CI / conformance |
 | [`scripts/check-all.sh`](scripts/check-all.sh) | Builds and runs all of the above. | contributors |
 | [`docs/design.md`](docs/design.md) | Design rationale, trade-offs, open questions. | reviewers |
