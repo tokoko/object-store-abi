@@ -12,7 +12,9 @@ description = "Apache Iceberg storage backed by OSI object store drivers"
 async-trait = "0.1"
 bytes = "1"
 futures = "0.3"
-iceberg = "0.11"
+# The commit adbc-iceberg pins. Rust only accepts this storage in an iceberg built
+# from the same source, so consumers must name the same rev.
+iceberg = { git = "https://github.com/apache/iceberg-rust.git", rev = "b2e90754b1f9eaea741d353d51ae644aa9cef479" }
 object_store = { version = "0.14", default-features = false, features = ["tokio"] }
 object_store_abi_adapter = { path = "../object_store_abi_adapter", features = ["object_store_0_14", "load"] }
 serde = { version = "1", features = ["derive"] }
@@ -20,9 +22,9 @@ tokio = { version = "1", features = ["io-util", "sync"] }
 typetag = "0.2"
 
 [dev-dependencies]
-arrow-array = "58"
-arrow-schema = "58"
-parquet = { version = "58", default-features = false }
+arrow-array = "59"
+arrow-schema = "59"
+parquet = { version = "59", default-features = false }
 serde_json = "1"
 tempfile = "3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

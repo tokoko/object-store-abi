@@ -10,6 +10,9 @@ let catalog = MemoryCatalogBuilder::default()
     .await?;
 ```
 
+**This branch** builds against the unreleased iceberg-rust commit `b2e9075` instead of 0.11, for
+projects that pin that commit.
+
 ## Properties
 
 * **S3:** `s3.endpoint`, `s3.region`, `client.region`, `s3.access-key-id`, `s3.secret-access-key`,
