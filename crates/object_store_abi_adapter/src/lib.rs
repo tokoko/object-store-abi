@@ -15,6 +15,8 @@
 pub use object_store_abi as abi;
 
 pub mod buffers;
+#[cfg(feature = "load")]
+pub mod load;
 pub mod ops;
 pub mod owned;
 pub mod streams;

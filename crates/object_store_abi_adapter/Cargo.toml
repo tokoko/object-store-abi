@@ -11,6 +11,9 @@ license = "Apache-2.0"
 object_store_0_13 = ["dep:object_store_0_13", "object_store_0_13/fs"]
 object_store_0_14 = ["dep:object_store_0_14", "object_store_0_14/fs"]
 
+# Loading native drivers from shared libraries.
+load = ["dep:libloading"]
+
 [dependencies]
 object_store_abi = { path = "../object_store_abi" }
 object_store_0_13 = { package = "object_store", version = "0.13", default-features = false, optional = true }
@@ -19,6 +22,7 @@ async-trait = "0.1"
 bytes = "1.9"
 chrono = { version = "0.4", default-features = false, features = ["std"] }
 futures = "0.3"
+libloading = { version = "0.8", optional = true }
 tokio = { version = "1", features = ["rt", "rt-multi-thread"] }
 
 [dev-dependencies]
